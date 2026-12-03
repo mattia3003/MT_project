@@ -1,0 +1,19 @@
+\begin{table}
+\centering
+\small
+\begin{tabular}{p{6.2cm}rrr}
+\toprule
+Removing the top vs the smallest contributor & Planted copies & S flags & H-eval chance flags \\
+\midrule
+Masks tested & 106 & 224 & 7 \\
+Drop in C (configuration score) & 0.43 vs 0.41 & 0.29 vs 0.16 & 0.21 vs 0.08 \\
+ & p $<$ 0.001 & p $<$ 0.001 & p = 0.0078 \\
+Drop in the whole-mask score (E1) & 0.33 vs 0.15 & 0.16 vs -0.03 & 0.16 vs 0.10 \\
+ & p $<$ 0.001 & p $<$ 0.001 & p = 0.77 \\
+Masks that lose the flag or its patient after a full re-match & 23 vs 6 & 224 vs 203 & 7 vs 4 \\
+ & p $<$ 0.001 & p $<$ 0.001 & p = 0.12 \\
+\bottomrule
+\end{tabular}
+\caption{TODO: deletion test. Each cell compares removing the lesion the report ranks first (top) with removing the lowest-ranked one (smallest); p from a paired Wilcoxon test (drops) or McNemar's test (lost flags).}
+\label{tab:deletion}
+\end{table}

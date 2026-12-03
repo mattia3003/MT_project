@@ -1,0 +1,26 @@
+\begin{table}
+\centering
+\footnotesize
+\begin{tabular}{lp{3.6cm}p{9.6cm}}
+\toprule
+ & Decision & Value \\
+\midrule
+B & What counts as a lesion & an 8-connected component of at least 4 px \\
+C & Specks near a lesion & a smaller component within 2 px of a lesion is attached to it; others are dropped \\
+D & Noisy synthetic masks & more than 9 isolated specks: left out of the main audit, reported separately \\
+F & Lesion position (E2) & pixel coordinates; position factor with $\sigma$ = 6.4 px \\
+G & Informative lesion (E2) & at least 12 px (chance lesion-match rate at most 10\% from this size up) \\
+H & Copy thresholds & 95th percentile of H-cal, separately for single- and multi-lesion slices (Table 3a) \\
+J & A planted copy is caught & flagged, and the named source patient is the base patient \\
+K & Validation gate & P1 100\% by both detectors; P2, P4 at least 90\%; P6 at least 80\% (E2); H-eval false positives at most 7\% (E1 copy, E2 full) and 12\% (E2 flagged) \\
+M & Main test & excess of S over H-eval for E1 copy and E2 full, single and multi; Holm-adjusted p $<$ 0.05 \\
+N & Counting copies & per source patient; source slices within 2 of each other count as one group \\
+Q & Near-exact copy & E1 score at least 0.9 and above every held-out score in its stratum and size bin \\
+U & Copying vs placement & margin and source rarity of S flags against H-eval chance flags (Section 2.10) \\
+AC & Paired-MRI measure & SSIM ($\sigma$ 1.5 px, data range 10) in the lesion neighbourhood (+8 px), after z-scoring each image in its brain and aligning by E1's shift \\
+AD & Paired-MRI test & AUC of group A vs B, judged against H-eval flagged vs novel \\
+\bottomrule
+\end{tabular}
+\caption{TODO: the critical analysis decisions, each fixed before the data it concerns was read. Every other setting is in the project repository.}
+\label{tab:decisions}
+\end{table}

@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+
+# Large data folders (data/README.md describes the expected layout and is the only tracked file)
+data/*
+!data/README.md
+processed_data/
+
+# Model weights and predictions (never versioned; the diffusion models are retrained in the master thesis)
+models/
+
+# MONAI tutorials
+tutorials/
+
+# Python cache files
+__pycache__/
+
+# Editable-install metadata
+*.egg-info/
